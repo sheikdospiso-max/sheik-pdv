@@ -1,95 +1,13 @@
+@@ -0,0 +1,12 @@
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
 <meta charset="UTF-8">
-<title>Sheik dos Pisos - Sistema</title>
-
-<style>
-body {
-    margin: 0;
-    background: black;
-    color: gold;
-    font-family: Arial;
-}
-
-.header {
-    text-align: center;
-    padding: 20px;
-    border-bottom: 1px solid gold;
-}
-
-.container {
-    padding: 20px;
-}
-
-input, button {
-    padding: 10px;
-    margin: 5px;
-    border: none;
-    border-radius: 5px;
-}
-
-input {
-    width: 200px;
-}
-
-button {
-    background: gold;
-    color: black;
-    cursor: pointer;
-    font-weight: bold;
-}
-
-button:hover {
-    opacity: 0.8;
-}
-
-.lista {
-    margin-top: 20px;
-}
-</style>
+<title>Sheik dos Pisos - EMPRESARIAL</title>
 </head>
-
-<body>
-
-<div class="header">
-    <h1>👑 SHEIK DOS PISOS</h1>
-    <p>Sistema de Vendas</p>
-</div>
-
-<div class="container">
-
-    <h2>Nova Venda</h2>
-
-    <input id="produto" placeholder="Produto">
-    <input id="valor" placeholder="Valor">
-    <button onclick="adicionar()">Adicionar</button>
-
-    <div class="lista" id="lista"></div>
-
-</div>
-
-<script>
-function adicionar() {
-    const produto = document.getElementById('produto').value;
-    const valor = document.getElementById('valor').value;
-
-    if (!produto || !valor) {
-        alert("Preencha tudo!");
-        return;
-    }
-
-    const lista = document.getElementById('lista');
-
-    const item = document.createElement('p');
-    item.innerText = produto + " - R$ " + valor;
-
-    lista.appendChild(item);
-
-    document.getElementById('produto').value = "";
-    document.getElementById('valor').value = "";
-}
-</script>
-
+<body style="background:black;color:gold;font-family:Arial;text-align:center;padding:40px">
+<h1>👑 SHEIK DOS PISOS</h1>
+<p>Sistema base carregado com sucesso.</p>
+<p>Use este arquivo para subir no Vercel.</p>
 </body>
 </html>
