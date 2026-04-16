@@ -2,48 +2,94 @@
 <html lang="pt-br">
 <head>
 <meta charset="UTF-8">
-<title>Sheik dos Pisos</title>
+<title>Sheik dos Pisos - Sistema</title>
 
 <style>
 body {
-  margin: 0;
-  background: black;
-  color: gold;
-  font-family: Arial, sans-serif;
-  text-align: center;
+    margin: 0;
+    background: black;
+    color: gold;
+    font-family: Arial;
+}
+
+.header {
+    text-align: center;
+    padding: 20px;
+    border-bottom: 1px solid gold;
 }
 
 .container {
-  padding: 40px;
+    padding: 20px;
 }
 
-.logo {
-  max-width: 300px;
-  margin-bottom: 20px;
+input, button {
+    padding: 10px;
+    margin: 5px;
+    border: none;
+    border-radius: 5px;
 }
 
-h1 {
-  font-size: 40px;
-  margin: 10px 0;
+input {
+    width: 200px;
 }
 
-p {
-  font-size: 18px;
-  color: #d4af37;
+button {
+    background: gold;
+    color: black;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    opacity: 0.8;
+}
+
+.lista {
+    margin-top: 20px;
 }
 </style>
 </head>
 
 <body>
-  <div class="container">
-    
-    <img src="https://chat.openai.com/c/attachment" class="logo" alt="Sheik dos Pisos Logo">
 
+<div class="header">
     <h1>👑 SHEIK DOS PISOS</h1>
-    
-    <p>O luxo começa pelo chão.</p>
-    <p>Sistema em construção...</p>
+    <p>Sistema de Vendas</p>
+</div>
 
-  </div>
+<div class="container">
+
+    <h2>Nova Venda</h2>
+
+    <input id="produto" placeholder="Produto">
+    <input id="valor" placeholder="Valor">
+    <button onclick="adicionar()">Adicionar</button>
+
+    <div class="lista" id="lista"></div>
+
+</div>
+
+<script>
+function adicionar() {
+    const produto = document.getElementById('produto').value;
+    const valor = document.getElementById('valor').value;
+
+    if (!produto || !valor) {
+        alert("Preencha tudo!");
+        return;
+    }
+
+    const lista = document.getElementById('lista');
+
+    const item = document.createElement('p');
+    item.innerText = produto + " - R$ " + valor;
+
+    lista.appendChild(item);
+
+    document.getElementById('produto').value = "";
+    document.getElementById('valor').value = "";
+}
+</script>
+
 </body>
 </html>
